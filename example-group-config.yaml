@@ -1,0 +1,67 @@
+# Example group configuration for docc2json
+# This file demonstrates how to organize your types, protocols, and enums into custom groups
+
+groups:
+  # Survey-related types
+  Survey:
+    description: "Survey and mapping functionality"
+    types:
+      - SurveyMap
+      - SurveyData
+      - SurveyPoint
+    protocols:
+      - SurveyProtocol
+    # You can also use wildcard patterns
+    patterns:
+      - "Survey*"  # Matches any type starting with "Survey"
+
+  # Form-related types
+  Form:
+    description: "Form handling and validation"
+    patterns:
+      - "Form*"      # Matches FormManager, FormBuilder, etc.
+      - "*Form"      # Matches CustomForm, UserForm, etc.
+    enums:
+      - FormFieldType
+      - FormValidationRule
+
+  # Authentication and user management
+  Authentication:
+    description: "User authentication and session management"
+    types:
+      - UserSession
+      - AuthToken
+      - AuthManager
+    protocols:
+      - Authenticatable
+    patterns:
+      - "Auth*"
+      - "*Session"
+
+  # Network and API
+  Networking:
+    description: "Network communication and API clients"
+    patterns:
+      - "*Client"
+      - "*Service"
+      - "*API"
+    types:
+      - NetworkConfiguration
+      - RequestBuilder
+
+  # UI Components
+  UI:
+    description: "User interface components and views"
+    patterns:
+      - "*View"
+      - "*ViewController"
+      - "*Cell"
+    protocols:
+      - ViewConfigurable
+      - Presentable
+
+# Notes:
+# - Items not matching any group will automatically go to an "Other" group
+# - Patterns support: "prefix*", "*suffix", "*infix*"
+# - You can mix explicit type names and patterns in the same group
+# - The order of groups in this file determines their order in the output
