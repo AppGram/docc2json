@@ -1,5 +1,6 @@
 # docc2json
 
+<img src="banner.png">
 A fast Go CLI tool that parses Apple's DocC JSON documentation output and converts it to a clean, structured JSON schema optimized for web documentation sites and SDKs.
 
 ## Features
