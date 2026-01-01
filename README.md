@@ -20,6 +20,16 @@ A fast Go CLI tool that parses Apple's DocC JSON documentation output and conver
 
 ## Installation
 
+### Installation
+
+```bash
+# For Apple Silicon Macs
+curl -L https://github.com/AppGram/docc2json/releases/download/v1.0.0/docc2json-darwin-arm64 -o docc2json
+chmod +x docc2json
+sudo mv docc2json /usr/local/bin/
+
+```
+
 ### Build from source
 
 ```bash
