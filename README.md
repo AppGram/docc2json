@@ -3,6 +3,8 @@
 <img src="banner.png">
 A fast Go CLI tool that parses Apple's DocC JSON documentation output and converts it to a clean, structured JSON schema optimized for web documentation sites and SDKs.
 
+<a href="https://www.producthunt.com/products/docc2json?embed=true&amp;utm_source=badge-featured&amp;utm_medium=badge&amp;utm_campaign=badge-docc2json" target="_blank" rel="noopener noreferrer"><img alt="docc2json - Turn Apple DocC output into a web-friendly SDK JSON schema | Product Hunt" width="250" height="54" src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1056984&amp;theme=dark&amp;t=1767534314506"></a>
+
 ## Features
 
 - **Parses DocC JSON output** from `.doccarchive` or processed documentation folders
