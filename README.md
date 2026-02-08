@@ -19,6 +19,7 @@ A fast Go CLI tool that parses Apple's DocC JSON documentation output and conver
 - **Flexible grouping options** - group types by prefix or custom configuration
 - **Articles and tutorials support** - optionally include documentation articles
 - **Navigation structure generation** for easy website integration
+- **JSON → Markdown/MDX export** - generate `.md` / `.mdx` docs files for docs integration systems
 
 ## Installation
 
@@ -86,6 +87,48 @@ docc2json \
   --filter-protocols "Se,ScA,objc,SE,SQ,SH,SY,SL" \
   --keep-all-conformances \
   --verbose
+
+# Convert generated JSON to docs files (MDX)
+go run ./cmd/json2docs -i ./sdk.json -o ./docs-site/content --format mdx
+
+# Generate both .md and .mdx outputs
+go run ./cmd/json2docs -i ./sdk.json -o ./docs-site/content --format both
+```
+
+### JSON to MD/MDX Conversion
+
+After running `docc2json`, generate docs-ready markdown files:
+
+```bash
+# Generate MDX files with frontmatter (default)
+go run ./cmd/json2docs --input ./output.json --output ./docs-generated --format mdx
+
+# Generate plain Markdown files
+go run ./cmd/json2docs --input ./output.json --output ./docs-generated --format md
+
+# Disable frontmatter if your docs system doesn't require it
+go run ./cmd/json2docs --input ./output.json --output ./docs-generated --format both --no-frontmatter
+```
+
+Output structure:
+
+```text
+docs-generated/
+├── index.mdx
+└── <module>/
+    ├── index.mdx
+    ├── types/
+    │   ├── index.mdx
+    │   └── <type>.mdx
+    ├── protocols/
+    │   ├── index.mdx
+    │   └── <protocol>.mdx
+    ├── enums/
+    │   ├── index.mdx
+    │   └── <enum>.mdx
+    └── articles/
+        ├── index.mdx
+        └── <article>.mdx
 ```
 
 ### Command-Line Flags
@@ -430,6 +473,7 @@ Tested on AppGramSDK documentation (38,618 files):
 ```
 docc2json/
 ├── cmd/docc2json/          # CLI entry point
+├── cmd/json2docs/          # JSON → Markdown/MDX generator
 ├── internal/
 │   ├── parser/             # DocC JSON parsing
 │   │   ├── file_walker.go
@@ -441,7 +485,7 @@ docc2json/
 │   │   └── sdk/            # Output SDK structures
 │   ├── transformer/        # DocC → SDK transformation
 │   ├── filter/             # Access level filtering
-│   └── writer/             # JSON output writer
+│   └── writer/             # JSON + Markdown/MDX writers
 ```
 
 ## How It Works
@@ -480,6 +524,13 @@ docc2json/
 
 ## Recent Improvements
 
+### v1.2.0 (2026-02-08)
+
+- **Added JSON-to-docs generator**: New `json2docs` command to convert SDK JSON into docs-system-friendly `.md` / `.mdx` files
+- **Added Markdown/MDX writer**: Generates root/module/category index pages and detailed symbol pages (types, protocols, enums, articles)
+- **Added frontmatter support**: Optional YAML frontmatter for integration with common docs frameworks
+- **Expanded usage docs**: Added end-to-end examples for generating markdown docs after `docc2json` output
+
 ### v1.1.0 (2025-12-28)
 
 - **Fixed Discussion extraction**: Corrected heading text extraction from DocC JSON to properly capture Discussion, Example, and other documentation sections
@@ -501,4 +552,4 @@ Built by [AppGram](https://github.com/AppGram) for converting iOS SDK documentat
 
 ## Version
 
-1.1.0 - Enhanced documentation extraction and flexible grouping (2025-12-28)
+1.2.0 - Added JSON to Markdown/MDX docs generation workflow (2026-02-08)
