@@ -15,7 +15,6 @@
 go.work
 
 # Built binaries
-docc2json
 bin/
 dist/
 
